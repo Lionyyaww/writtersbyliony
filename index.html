@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pio birthdayysss</title>
+
+<style>
+  /* Body & background animation */
+  body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+
+  /* Slider container */
+  .slider {
+    width: 90%;
+    max-width: 600px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    padding: 40px;
+    backdrop-filter: blur(8px);
+  }
+
+  .slides {
+    display: flex;
+    transition: transform 0.6s ease;
+  }
+
+  .slide {
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #5a4b8a;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #5a4b8a;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #483d72;
+  }
+
+  button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  .spotify-iframe {
+    margin: 25px 0;
+  }
+</style>
+</head>
+
+<body>
+  <div class="slider">
+    <div class="slides" id="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <h1>Halooo Pioooo ✨</h1>
+        <p>
+          Gue cuma mau bilang, Selamat Ulang Tahun Pio!! ihh ini gue bikin semenarik mungkin biar lo suka wkwkwk 
+          gue ga jago sih bikin ginian tapi yaa ga ada salahnya sekalian nyoba.
+          Walaupun mungkin lo bisa bikin kek ginian tapii ya...
+          semoga bikinan gue ini bisa jadi salah satu hal kecill yg bisa bikin lo senengg di harii ulang tahun lo. 💛
+        </p>
+        <p>
+          Hari ini harus jadi hari yang spesial buat lo dan gue mauuu ikutt jadi salah satu orang yang ngerayain juga wkwk.
+        </p>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <h1>Happyyy Birthdayyy Piookuu 💐</h1>
+        <p>
+          Semoga semua hal baik datang ke hidup lo tahun ini dan semoga lo dapat banyak kebahagiaan, ketenangan, dan cinta.
+        </p>
+
+        <!-- Spotify Embed -->
+        <div class="spotify-iframe">
+          <iframe style="border-radius:12px" 
+            src="https://open.spotify.com/embed/track/0rgEL2cD2T5MDzSDJTQNlw?utm_source=generator" 
+            width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+          </iframe>
+        </div>
+
+        <p>
+          Piooo jangan pernah berhenti jadi orang baikk, trus kalo misal lo disakitin cewe lagii, sini gue maju paling depan anjayy dan ini ada 1 tulisan gue buat lo
+          dan dengerinn baik baik lagu yg ada disini yaa pioo
+
+          
+           <p> Kamu berhasil membuat debar jantungku bersorak-sorak. Kamu sengaja atau kamu tak menyadari gema jantungku seakan tak karuan saat kamu tak ada?
+             Aku bukan pengamat, namun netramu seakan memikatku lekat. Teduh, aku menemukan ketulusan di dalamnya dan membuatku betah berlama-lama.
+             Aku tak suka berbicara banyak namun denganmu semua makhluk hidup atau benda di alam semesta ini mungkin bisa kujabarkan dengan rinci.
+             Aku pelupa, ingatanku tak cukup baik tetapi jika kamu bertanya, makanan apa saja yang menjadi kesukaanmu atau hal apa yang paling kamu sukai, aku mengingatnya jelas. 
+             Sepertinya pikiranku mampu mengingat lebih banyak tentangmu dibandingkan mata kuliah yang kusukai.
+             Kamu ... 
+             seseorang yang kukagumi, kurasa aku jatuh cinta–ah salah!
+             Aku jatuh hati.
+          <br><br>
+          -lotssss loveeee, lionyyyy ♡
+        </p>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="prev" onclick="moveSlide(-1)" disabled>Back</button>
+      <button id="next" onclick="moveSlide(1)">Next</button>
+    </div>
+  </div>
+
+<script>
+let currentSlide = 0;
+
+function moveSlide(direction) {
+  const slides = document.getElementById("slides");
+  const totalSlides = slides.children.length;
+  currentSlide += direction;
+
+  if(currentSlide < 0) currentSlide = 0;
+  if(currentSlide > totalSlides - 1) currentSlide = totalSlides - 1;
+
+  slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+  document.getElementById("prev").disabled = currentSlide === 0;
+  document.getElementById("next").disabled = currentSlide === totalSlides - 1;
+}
+</script>
+</body>
+</html>
